@@ -1,0 +1,79 @@
+<div class="cardContainer">
+    <span class="close" (click)="closeCard.emit()">&times;</span>
+    <h3>{{ isUpdate ? 'Aggiorna' : 'Aggiungi' }} un materiale</h3>
+
+    
+    <div class="inputContainer">
+        <div class="input-group">
+            <label for="codiceProdotto">Codice prodotto</label>
+            <input id="codiceProdotto" type="text" placeholder="Codice prodotto" [(ngModel)]="codiceProdotto">
+        </div>
+        <div class="input-group">
+            <label for="descrizioneProdotto">Descrizione prodotto</label>
+            <textarea id="descrizioneProdotto" placeholder="Descrizione prodotto" [(ngModel)]="descrizioneProdotto"></textarea>
+        </div>
+
+        <div class="input-group category-dropdown">
+            <label for="categoria">Categoria:</label>
+            <select id="categoria" [(ngModel)]="categoriaSelezionata">
+                <option value="" disabled selected>Seleziona una categoria</option>
+                <option *ngFor="let categoria of categorie" [value]="categoria.id_categoria">{{ categoria.nome_categoria }}</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="produttore">Produttore</label>
+            <input id="produttore" type="text" placeholder="Produttore" [(ngModel)]="produttore">
+        </div>
+    </div>
+
+    
+    <div class="inputContainer compact">
+        <div class="input-group">
+            <label for="fornitore1">Fornitore 1</label>
+            <input id="fornitore1" type="text" placeholder="Fornitore 1" [(ngModel)]="fornitore1">
+        </div>
+        <div class="input-group">
+            <label for="fornitore2">Fornitore 2</label>
+            <input id="fornitore2" type="text" placeholder="Fornitore 2" [(ngModel)]="fornitore2">
+        </div>
+        <div class="input-group">
+            <label for="fornitore3">Fornitore 3</label>
+            <input id="fornitore3" type="text" placeholder="Fornitore 3" [(ngModel)]="fornitore3">
+        </div>
+        <div class="input-group">
+            <label for="prezzo">Prezzo</label>
+            <input id="prezzo" type="number" placeholder="Prezzo" [(ngModel)]="prezzo">
+        </div>
+    </div>
+
+
+    <div class="inputContainer compact">
+        <div class="input-group">
+            <label for="aggiunta1">Aggiunta 1</label>
+            <textarea id="aggiunta1" placeholder="Aggiunta 1" [(ngModel)]="aggiunta1"></textarea>
+        </div>
+        <div class="input-group">
+            <label for="aggiunta2">Aggiunta 2</label>
+            <textarea id="aggiunta2" placeholder="Aggiunta 2" [(ngModel)]="aggiunta2"></textarea>
+        </div>
+        <div class="input-group">
+            <label for="aggiunta3">Aggiunta 3</label>
+            <textarea id="aggiunta3" placeholder="Aggiunta 3" [(ngModel)]="aggiunta3"></textarea>
+        </div>
+        <div class="input-group">
+            <label for="aggiunta4">Aggiunta 4</label>
+            <textarea id="aggiunta4" placeholder="Aggiunta 4" [(ngModel)]="aggiunta4"></textarea>
+        </div>
+        <div class="input-group">
+            <label for="aggiunta5">Aggiunta 5</label>
+            <textarea id="aggiunta5" placeholder="Aggiunta 5" [(ngModel)]="aggiunta5"></textarea>
+        </div>
+    </div>
+
+    
+    <div class="button-group">
+        <button class="conferma" (click)="conferma()">Conferma</button>
+    </div>
+</div>
+

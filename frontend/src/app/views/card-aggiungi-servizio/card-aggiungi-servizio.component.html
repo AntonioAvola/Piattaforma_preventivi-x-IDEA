@@ -1,0 +1,33 @@
+<div class="cardContainer">
+    <span class="close" (click)="closeCard.emit()">&times;</span>
+    <h3>Aggiungi un servizio</h3>
+    <div class="inputContainer">
+        <div class="inputGroup">
+            <label for="categoria">Categoria:</label>
+            <select id="categoria" [(ngModel)]="categoriaSelezionata">
+                <option value="" disabled selected>Seleziona una categoria</option>
+                <option *ngFor="let categoria of categorie" [value]="categoria.id_categoria_servizio">{{ categoria.nome_categoria_servizio }}</option>
+            </select>
+        </div>
+
+        <div class="inputGroup">
+            <label for="">Nome servizio</label>
+            <input type="text" placeholder="Nome del servizio" [(ngModel)]="nomeServizio">
+        </div>
+
+        <div class="inputGroup">
+            <label for="">Descrizione servizio</label>
+            <input type="text" placeholder="(OPZIONALE) Descrizione del servizio" [(ngModel)]="DescrizioneServizio">
+        </div>
+
+        <div class="inputGroup">
+            <label for="">Prezzo</label>
+            <input type="number" placeholder="Costo unitario" [(ngModel)]="prezzo">
+        </div>
+
+    </div>
+
+    <div class="button-group">
+        <button class="conferma" (click)="conferma()">Conferma</button>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="mini-card">
+  <span class="close" (click)="chiudi.emit()">&times;</span>
+  <h3>{{title}}</h3>
+
+  <div class="inputContainer" *ngIf="modalType === 'categoria'">
+    <label for="categoriaTipo">Seleziona tipo Categoria:</label>
+    <select id="categoriaTipo" [(ngModel)]="categoriaTipo" (change)="onCategoriaTipoChange()">
+      <option value="" disabled selected>Seleziona una categoria</option>
+      <option value="prodotto">Materiale</option>
+      <option value="servizio">Servizio</option>
+    </select>
+  </div>
+
+  <div class="inputContainer" *ngIf="modalType === 'preventivo'">
+    <p>Per chi è il preventivo?</p>
+    <input id="nomePreventivo" type="text" [(ngModel)]="preventivoNome" placeholder="Es. Mario Rossi" />
+  </div>
+
+  <div class="inputContainer" *ngIf="modalType === 'categoria' && categoriaTipo === 'prodotto'">
+    <input id="nomeCategoria" type="text" [(ngModel)]="categoriaNome" placeholder="Nome categoria materiale" />
+    <textarea id="descrizioneCategoria" [(ngModel)]="categoriaDescrizione" placeholder="(OPZIONALE) Breve descrizione della categoria materiale"></textarea>
+  </div>
+
+  <div class="inputContainer" *ngIf="modalType === 'categoria' && categoriaTipo === 'servizio'">
+    <input id="nomeCategoria" type="text" [(ngModel)]="categoriaNome" placeholder="Nome categoria servizio" />
+    <textarea id="descrizioneCategoria" [(ngModel)]="categoriaDescrizione" placeholder="(OPZIONALE) Breve descrizione della categoria servizio"></textarea>
+  </div>
+
+  <div class="button-group">
+    <button class="conferma" (click)="onConferma()">Conferma</button>
+  </div>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+</div>

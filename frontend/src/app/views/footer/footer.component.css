@@ -1,0 +1,13 @@
+@import "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css";
+
+.footer {
+    background-color: #d8fff8; 
+    color: rgb(12, 101, 91); 
+    text-align: center;
+    padding: 10px 0; 
+    position: relative; 
+    bottom: 0;
+    width: 100%; 
+    font-size: 14px;
+    font-family: 'Raleway'; 
+  }

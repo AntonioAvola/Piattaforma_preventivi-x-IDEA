@@ -1,0 +1,183 @@
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+<div class="wrapper" @fade>
+  <aside class="sidebar">
+    <img src="../../../assets/icons/logoIDEA.svg" alt="Logo" class="sidebar-logo">
+    <div class="UserCard">
+      <div class="dots" #dots (click)="toggleLogout()">
+        <span><img class="icon" src="../../../assets/icons/verticalDots.svg" alt="icona" ></span>
+        <div *ngIf="isMenuOpen" class="dropdown-menu" [ngClass]="{'open': isMenuOpen}">
+          <button (click)="logout()">Logout</button>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">
+          <img src="path/to/default-avatar.png" alt="Profilo Utente" class="avatar" (error)="onError($event)">
+        </div>
+        <span class="sidebar-user-info">
+          <strong class="username">{{username}}</strong>
+          <br>
+          <p class="email">{{email}}</p>
+        </span>
+      </div>
+    </div>
+    
+    <nav class="sidebar-menu">
+      <div class="sidebar-item" (click)="toggleCardAddProdotto()">
+        <span><img class="icon" src="../../../assets/icons/plusCircle.svg" alt=""></span>
+        <span class="sidebar-text">Aggiungi materiale</span>
+      </div>
+      <div class="sidebar-item" (click)="toggleCardAddService()">
+        <span><img class="icon" src="../../../assets/icons/plusCircle.svg" alt=""></span>
+        <span class="sidebar-text">Aggiungi servizio</span>
+      </div>
+      <div class="sidebar-item" (click)="openModal('categoria'); toggleCategoryMiniCard()">
+        <span><img class="icon" src="../../../assets/icons/category.svg" alt=""></span>
+        <span class="sidebar-text">Aggiungi categoria</span>
+      </div>
+      <div class="sidebar-item" (click)="goToCatalogo()">
+        <span><img class="icon" src="../../../assets/icons/folderService.svg" alt=""></span>
+        <span class="sidebar-text">Catalogo</span>
+      </div>
+    </nav>
+    <footer class="sidebar-footer">
+      <div class="sidebar-item-footer">
+        <span><img class="iconFooter" src="../../../assets/icons/user.svg" alt=""></span>
+        <span class="sidebar-text-footer">Profilo utente</span>
+      </div>
+      <div class="sidebar-item-footer">
+        <span class="iconFooter">⚙️</span>
+        <span class="sidebar-text-footer">Impostazioni</span>
+      </div>
+    </footer>
+  </aside>
+  
+
+  <div class="addProdottoCard" *ngIf="showCardAddProdotto">
+    <app-card-aggiungi-prodotto (closeCard)="closeCard()" (notificaAggiunta)="mostraNotifica($event)"></app-card-aggiungi-prodotto>
+  </div>
+
+  <div class="miniCard-creaCategoria" *ngIf="showCategoryMiniCard">
+    <app-mini-card-crea-preventivo 
+      [modalType]="modalType"
+      (annulla)="showCategoryMiniCard = false"
+      title="Crea una nuova categoria"
+      [showNome]="false"
+      [showCategoriaNome]="true"
+      [showCategoriaDescrizione]="true"
+      (conferma)="onConferma($event)"
+      (chiudi)="showCategoryMiniCard = false"
+      (notificaAggiunta)="mostraNotifica($event)">
+    </app-mini-card-crea-preventivo>
+  </div>
+
+  <main class="content">
+    <div class="underHeader">
+      <h1 class="title">Storico preventivi:</h1>
+      
+    </div>
+    
+    <div class="miniCard-creaPreventivo" *ngIf="showMiniCard">
+      <app-mini-card-crea-preventivo (annulla)="showMiniCard = false"
+      [modalType]="modalType"
+      title="Crea un nuovo preventivo"
+      [showNome]="true"
+      [showCategoriaNome]="false"
+      [showCategoriaDescrizione]="false"
+      (conferma)="onConferma($event)"
+      (chiudi)="showMiniCard = false"></app-mini-card-crea-preventivo>
+    </div>
+
+    <div class="minicard-aggiungiServizio" *ngIf="showCardAddService">
+      <app-card-aggiungi-servizio (closeCard)="closeCard()" (notificaAggiunta)="mostraNotifica($event)" ></app-card-aggiungi-servizio>
+    </div>
+
+    <div class="overlay" *ngIf="showMiniCard || showCategoryMiniCard || showCardAddProdotto || showCardAddService" @fade></div>
+
+    <div class="searchContainer">
+      <div class="barraDiRicerca">
+        <input type="text" class="search" placeholder="Cerca preventivo" [(ngModel)]="searchTerm" (input)="onSearch()">
+        <button class="searchButton" (click)="onSearch()">
+          <img class="searchIcon" src="../../../assets/icons/search.svg" alt="">
+        </button>
+      </div>
+      <div class="addButtonContainer">
+        <button 
+          class="AggiungiPreventivo" 
+          (click)="openModal('preventivo'); toggleMiniCard()" 
+          aria-label="Aggiungi nuovo preventivo"
+        >
+          <img class="plus" src="../../../assets/icons/plus.svg" alt="Aggiungi">
+        </button>
+        <div class="behindCircle"></div>
+      </div>
+    </div>
+
+
+    <div class="filterContainer">
+      <div class="filterGroup">
+        <span class="filterLabel">Status:</span>
+        <button (click)="setStatusFilter('approvato')" [class.active]="selectedStatus === 'approvato'">Approvato</button>
+        <button (click)="setStatusFilter('rifiutato')" [class.active]="selectedStatus === 'rifiutato'">Rifiutato</button>
+        <button (click)="setStatusFilter('valutazione')" [class.active]="selectedStatus === 'valutazione'">Valutazione</button>
+      </div>
+
+      <span class="filterLabel">Prezzo:</span>
+      <div class="filterGroup">
+        <p class="selected">Selezionato: <strong>{{ minPrice }}€ - {{ maxPrice }}€</strong></p>
+        <ngx-slider
+          [(value)]="minPrice"
+          [(highValue)]="maxPrice"
+          [options]="sliderOptions"
+          (valueChange)="onPriceRangeChange()"
+          (highValueChange)="onPriceRangeChange()">
+        </ngx-slider>
+      </div>
+    </div>
+
+    <div class="PreventiviWrapper">
+      <div class="PreventiviContainer">
+        <div *ngIf="filteredPreventivo.length === 0" class="no-results-message">
+          <p class="avviso">Oops! Non abbiamo trovato preventivi con i criteri indicati. :/</p>
+        </div>
+        <div class="card" *ngFor="let preventivo of filteredPreventivo">
+          <div class="close-icon" (click)="eliminaPreventivo(preventivo.id)">×</div>
+          <div class="detailsContainer">
+            <div class="nomePreventivo">
+              <h3 class="headerCard" #headerCard>
+                {{preventivo.nome_preventivo}}
+              </h3>
+            </div>
+            <hr class="riga">
+            <div class="data-creazione">
+              <p class="text-dataCreazione">Data creazione: </p>
+              <p class="text-Date">{{preventivo.date_creation}}</p>
+            </div>
+            <div class="status-container">
+              <p class="text-dataCreazione">Status:</p>
+              <div class="status-container2">
+                <div class="dot" [ngClass]="{
+                  'dot-approvato': preventivo.status === 'approvato',
+                  'dot-rifiutato': preventivo.status === 'rifiutato',
+                  'dot-valutazione': preventivo.status === 'valutazione'}">
+                  {{preventivo.status}}
+                </div>
+              </div>
+            </div>
+            <div class="tot-container">
+              <p class="text-dataCreazione">Totale preventivo:</p>
+              <p class="totale">{{ preventivo.total | currency:'EUR' }}</p>
+            </div>
+          </div>
+          <button class="dettagliPreventivo" (click)="visualizzaDettagliPreventivo(preventivo)">DETTAGLI PREVENTIVO</button>
+        </div>
+      </div>
+    </div>
+    
+    
+
+  </main>
+</div>
+
+
+
+<app-notification [message]="messageNotification" [type]="type" (closeNotification)="onCloseNotification()" *ngIf="showNotification"></app-notification>

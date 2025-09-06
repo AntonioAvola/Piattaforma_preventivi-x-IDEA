@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+/* Rimuove i margini e padding di default */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Imposta il body per riempire tutta la finestra */
+body {
+  height: 100%;
+  background-color: #f4f4f4; /* Colore di sfondo, se desideri personalizzarlo */
+}

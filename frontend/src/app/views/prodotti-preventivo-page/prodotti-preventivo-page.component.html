@@ -1,0 +1,195 @@
+<div class="dettaglioPreventivoContainer" @fade>
+  <div #sidenav class="sidenav" [ngClass]="{'open': isSidenavOpen}">
+    <img class="logo" src="../../../assets/icons/logoIDEA.svg" alt="Logo" (click)="goToHome()">
+    <div class="options">
+      <h2>Categorie</h2>
+  
+      <button class="dropdown-btn" (click)="toggleDropDown('Prodotti')"><strong>MATERIALI</strong></button>
+      <div class="dropdown-container" *ngIf="dropDownStates['Prodotti']">
+        <div *ngFor="let categoria of categorie">
+          <a (click)="selezionaCategoria(categoria.id_categoria)">{{ categoria.nome_categoria }}</a>
+        </div>
+      </div>
+    
+      <button class="dropdown-btn" (click)="toggleDropDown('Servizi')"><strong>SERVIZI</strong></button>
+      <div class="dropdown-container" *ngIf="dropDownStates['Servizi']">
+        <div *ngFor="let servizio of CategorieServizi">
+          <a (click)="selezionaCategoriaServizi(servizio.id_categoria_servizio)">{{servizio.nome_categoria_servizio}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div id="main" [style.marginLeft.px]="isSidenavOpen ? 250 : 0">
+      <div class="miniHederContent">
+        <button class="openbtn" (click)="toggleSidenav()">☰</button>
+        <h1>{{ TipologiaSelezionata }}</h1>
+        <div class="riepilogoContainer">
+            <button class="riepilogo" [routerLink]="['/riepilogo', preventivoID]">Riepilogo <img src="../../../assets/icons/recepit.svg" alt="" class="riepilogoIcon"></button>
+        </div>
+      </div>
+    <hr>
+
+    <h3 class="nomeCategoriaSelezionata">{{nomeCategoriaSelezionata}}:</h3>
+    <div class="containerFilters">
+      <div class="filters">
+        <div class="filter-item">
+          <div class="input-container">
+            <input class="search" type="text"[(ngModel)]="filterDescrizione" id="filterDescrizione" placeholder="Cerca per descrizione..." (input)="applyFilters()"/>
+            <button class="icon-button-search">
+              <img class="searchIcon" src="../../../assets/icons/search.svg" alt="">
+            </button>
+          </div>
+        </div>
+        
+        <div class="filter-item">
+          <div class="input-container-price">
+            <input type="number" [(ngModel)]="filterPrezzo" id="filterPrezzo" placeholder="-- €" (input)="applyFilters()"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="table-container">
+      <table *ngIf="!isServizio && filteredProdotti.length > 0">
+        <thead class="riga">
+          <tr>
+            <th>Codice</th>
+            <th>Descrizione</th>
+            <th>Produttore</th>
+            <th>Fornitore1</th>
+            <th>Fornitore2</th>
+            <th>Fornitore3</th>
+            <th>Prezzo</th>
+            <th>Aggiunta 1</th>
+            <th>Aggiunta 2</th>
+            <th>Aggiunta 3</th>
+            <th>Aggiunta 4</th>
+            <th>Aggiunta 5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let prodotto of filteredProdotti" (click)="apriDettaglioProdotto(prodotto)">
+            <td>{{ prodotto.codice_prodotto }}</td>
+            <td>{{ prodotto.descrizione_prodotto }}</td>
+            <td>{{ prodotto.Produttore }}</td>
+            <td>{{ prodotto.fornitore1 ? prodotto.fornitore1 : 'X'}}</td>
+            <td>{{ prodotto.fornitore2 ? prodotto.fornitore2 : 'X'}}</td>
+            <td>{{ prodotto.fornitore3 ? prodotto.fornitore3 : 'X'}}</td>
+            <td>{{ prodotto.prezzo | currency:'EUR' }}</td>
+            <td>{{ prodotto.aggiunta1 ? prodotto.aggiunta1 : 'X'}}</td>
+            <td>{{ prodotto.aggiunta2 ? prodotto.aggiunta2 : 'X'}}</td>
+            <td>{{ prodotto.aggiunta3 ? prodotto.aggiunta3 : 'X'}}</td>
+            <td>{{ prodotto.aggiunta4 ? prodotto.aggiunta4 : 'X'}}</td>
+            <td>{{ prodotto.aggiunta5 ? prodotto.aggiunta5 : 'X'}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table *ngIf="isServizio && filteredServizi.length > 0">
+        <thead class="riga">
+          <tr>
+            <th>Nome servizio</th>
+            <th>Descrizione</th>
+            <th>Costo unitario</th>
+          </tr>
+        </thead>
+        <tBody>
+          <tr *ngFor="let servizio of filteredServizi" (click)="apriDettaglioServizio(servizio)">
+            <td>{{ servizio.nome_servizio }}</td>
+            <td>{{ servizio.descrizione_servizio }}</td>
+            <td>{{ servizio.costoUnitario | currency:'EUR' }}</td>
+          </tr>
+        </tBody>
+      </table>
+
+      <p *ngIf="!isServizio &&  prodotti.length === 0" class="no-products-message">Nessun prodotto disponibile in questa categoria.</p>
+      <p *ngIf="isServizio && Servizi.length === 0" class="no-products-message">Nessun servizio disponibile in questa categoria.</p>
+    </div>
+  </div>
+  
+</div>
+
+
+
+
+<div class="overlay" *ngIf="selectedProduct || isSidenavOpen || selectedService " @fade></div>
+<div class="overlay" *ngIf="selectedProduct">
+  <div class="card-dettaglio-prodotto">
+    <img src="../../../assets/icons/cross.svg" class="crossButton" (click)="selectedProduct = false" alt="Close">
+    <div class="specifiche">
+      <h3>Dettagli materiale</h3>
+      <p><strong>Codice:</strong> {{selectedProduct.codice_prodotto}}</p>
+      <p><strong>Descrizione:</strong> {{ selectedProduct.descrizione_prodotto }}</p>
+      <p><strong>Costo unitario:</strong> {{selectedProduct.prezzo | currency:'EUR'}}</p>
+      <p><strong>Fornitore1:</strong> {{selectedProduct.fornitore1 ? selectedProduct.fornitore1 : 'Non presente'}}</p>
+      <p><strong>Fornitore2:</strong> {{selectedProduct.fornitore2 ? selectedProduct.fornitore2 : 'Non presente'}}</p>
+      <p><strong>Fornitore3:</strong> {{selectedProduct.fornitore3 ? selectedProduct.fornitore3 : 'Non presente'}}</p>
+    </div>
+    <hr>
+    <div class="inputContainer">
+      <div class="flexContainer">
+        <label>Quantità</label>
+        <div class="controlGroup">
+          <button class="decrement" (click)="decrementaQuantita()">-</button>
+          <input type="number" [(ngModel)]="quantita" (ngModelChange)="onQuantitaChange($event)" min="1" />
+          <button class="increment" (click)="incrementaQuantita()">+</button>
+        </div>
+      </div>
+
+      <div class="flexContainer">
+        <label>Consuntivo Mat.</label>
+        <div class="controlGroup">
+          <button class="decrement" (click)="decrementaConsuntivoMat()">-</button>
+          <input type="number" placeholder="Consuntivo Mat." [(ngModel)]="Consuntivo_Mat" (ngModelChange)="onConsuntivoMatChange($event)" min="0" />
+          <button class="increment" (click)="incrementaConsuntivoMat()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="add-to-preventivo" (click)="aggiungiProdottoAlPreventivo()">
+      AGGIUNGI AL PREVENTIVO
+    </button>
+  </div>
+</div>
+
+
+
+
+
+  <div class="card-dettaglio-prodotto" *ngIf="selectedService">
+    <img src="../../../assets/icons/cross.svg" class="crossButton" (click)="selectedService = false">
+    <div class="specifiche">
+      <h3>Dettagli Servizio</h3>
+      <p><strong>Nome:</strong> {{selectedService.nome_servizio}}</p>
+      <p><strong>Descrizione:</strong> {{ selectedService.descrizione_servizio }}</p>
+      <p><strong>Costo unitario:</strong> {{selectedService.costoUnitario | currency:'EUR'}}</p>
+    </div>
+    <hr>
+
+    <div class="flexContainer">
+      <label>HH Uomo</label>
+      <div class="controlGroup">
+        <button class="decrement" (click)="decrementaHH()">-</button>
+        <input type="number" placeholder="HH Uomo" [(ngModel)]="HH_ore" (ngModelChange)="onHHChange($event)" min="0">
+        <button class="increment" (click)="incrementaHH()">+</button>
+      </div>
+    </div>
+    
+    <div class="flexContainer">
+      <label>Consuntivo Ore</label>
+      <div class="controlGroup">
+        <button class="decrement" (click)="decrementaConsuntivoOre()">-</button>
+        <input type="number" placeholder="Consuntivo Ore" [(ngModel)]="Consuntivo_ore" (ngModelChange)="onConsuntivoOreChange($event)" min="0">
+        <button class="increment" (click)="incrementaConsuntivoOre()">+</button>
+      </div>
+    </div>
+    
+    <button class="add-to-preventivo" (click)="aggiungiServizioAlPreventivo()">
+        AGGIUNGI AL PREVENTIVO
+    </button>
+  </div>
+
+
+  <app-notification [message]="message" [type]="type" *ngIf="showNotification"></app-notification>

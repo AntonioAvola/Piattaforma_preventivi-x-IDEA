@@ -1,0 +1,301 @@
+@import "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css";
+@import "https://fonts.googleapis.com/css?family=Raleway|Roboto";
+* {
+  margin:0px;
+  padding:0px;
+  box-sizing:border-box;
+  font-family:"Raleway";
+}
+
+.background{
+  overflow-x: hidden;
+  position: relative;
+  height: 100vh;
+  background: #024835;
+}
+
+.background::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -25%;
+  width: 150%;
+  background: url(../../../assets/noise.webp) repeat,
+  linear-gradient(90.21deg, #31A68F 0%, #ffffff 100%);
+
+  background-blend-mode: overlay;
+
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.5) 50%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.5) 50%);
+  
+}
+
+.registration-container {
+  display: flex;
+  justify-content: center; 
+  align-items: center;  
+}
+
+input{
+    border: 1px solid #d0d0d0;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.3s ease;
+}
+
+
+body {
+  height:100vh;
+  background: -webkit-linear-gradient(#eee 0%, #ddd 100%);
+}
+.registration-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    height: 450px;
+    background: #fff;
+    box-shadow: 0px 5px 80px 0px #e4e8f0;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+.registration-form .backbtn {
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#d0d0d0;
+  width:25px;
+  height:25px;
+  text-align:center;
+  line-height:25px;
+  border-radius:50%;
+  color:#fff;
+  cursor:not-allowed;
+  transition:all 200ms ease;
+}
+.registration-form .backbtn.active {
+  background:#647ace;
+  cursor:pointer;
+}
+.registration-form .backbtn.disabled {
+  background:#eee;
+}
+.registration-form .line {
+  position:absolute;
+  top:120px;
+  text-align:center;
+  width:100%;
+  font-size:22px;
+  color:#666;
+  font-family:"Roboto";
+}
+.registration-form .line div {
+  font-size:30px;
+  text-transform:uppercase;
+}
+.registration-form .line p {
+  margin-top:10px;
+  font-size:20px;
+  color:#888;
+}
+.phase-1 div{
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    float: left;
+    padding: 0px 20px;
+    box-sizing: border-box;
+}
+
+.phases {
+  position:absolute;
+  top:215px;
+  height:200px;
+  width:200%;
+  left:0%;
+  transition:all 300ms ease;
+}
+.phases  div {
+  width:50%;
+  float: left;
+  display:flex;
+  flex-direction:column;
+  padding:0px 20px;
+}
+.phases div * {
+  margin:8px 0px;
+}
+.phases div input {
+  height:40px;
+  padding-left:5px;
+  border-radius: 8px;
+}
+.phases div input.error {
+  border-color:rgb(236, 60, 29);
+}
+
+.phases div button {
+  height:40px;
+  padding-left:5px;
+  color:#fff;
+  outline:none;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(to bottom, #39AC10 0%, #81E45D 100%, #39AC10 10%);
+  font-size:17px;
+  cursor:pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 300ms ease;
+}
+
+.phases div button:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.phases.next {
+  left:-100%;
+}
+.create {
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+}
+.create a {
+  text-decoration:none;
+  font-size:16px;
+  color:#196be8;
+  transition: all 200ms ease;
+}
+
+.create a:hover {
+  color: #153e7c;
+}
+
+.loading {
+  position:absolute;
+  top:0px;
+  left:0px;
+  width:100%;
+  height:100%;
+  background:#fff;
+  display:none;
+  z-index:2;
+}
+.loading.show-it {
+  display:inline-block;
+}
+.loading:before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(0deg);
+  width:50px;
+  height:50px;
+  border:5px solid #eee;
+  border-top-color:#d48a2f;
+  border-radius:50%;
+  animation:loading 900ms ease infinite;
+}
+@keyframes loading {
+  to {
+    transform:translate(-50%,-50%) rotate(360deg);
+  }
+}
+
+
+
+.boxLogo{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo{
+  width: 150px;
+  position: relative;
+  left: 10px;
+}
+
+.error-message{
+    color: red;
+    font-size: 12px;
+    position: absolute;
+    bottom: 190px;
+    left: 0;
+}
+
+.error-pass{
+    color: red;
+    font-size: 12px;
+    position: absolute;
+    bottom: 190px;
+    right: 0;
+}
+
+.eye-off {
+    position: absolute;
+    width: 2.5%;
+    right: 30px;
+    top: 8px;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.mail {
+    position: absolute;
+    width: 2.5%;
+    right: 480px;
+    top: 64px;
+    opacity: 0.5;
+}
+
+.user-icon{
+    position: absolute;
+    width: 2.5%;
+    right: 480px;
+    top: 8px;
+    opacity: 0.5;
+}
+
+
+.backArrow{
+    position: absolute;
+    width: 6%;
+    left: 5px;
+    top: 5px;
+    cursor: pointer;
+    filter: brightness(0) saturate(100%) invert(48%) sepia(38%) saturate(704%) hue-rotate(106deg) brightness(96%) contrast(82%);
+    transition: transform 0.3s ease;
+}
+
+.backArrow.disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.backArrow:not(.disabled):hover{
+    transform: translateY(-3px);
+}
+
+
+
+
+
+

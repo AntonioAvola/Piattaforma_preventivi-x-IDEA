@@ -1,0 +1,42 @@
+<section class="background"></section>
+<div class="registration-container">
+  <div class="registration-form" >
+    <img class="backArrow" src="../../../assets/icons/backArrow.svg" alt="" (click)="back($event)" [class.disabled]="!state">
+    
+    <div class="boxLogo">
+      <img class="logo" src="../../../assets/icons/logoIDEA.svg" alt="logo">
+    </div>
+    
+    <div class="line" @fade>
+      <div>Registrazione</div>
+      <p>Crea il tuo account</p>
+    </div>
+    
+    <div class="phases" [ngClass]="{'next': state}" @fade>
+      <div class="phase-1">
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        <input id="name" autocomplete="off" (focus)="removeError($event)" type="text" placeholder="Inserisci Nome e cognome" (keydown.enter)="next()">
+        <input id="email" autocomplete="off" (focus)="removeError($event)" type="text" placeholder="Inserisci Email" (keydown.enter)="next()">
+        <img class="mail" src="../../../assets/icons/mail.svg" alt="mail">
+        <img class="user-icon" src="../../../assets/icons/user.svg" alt="">
+        <button (click)="next()">Continua</button>
+      </div>
+      
+      <div class="phase-2" >
+        <div *ngIf="errorMessage" class="error-pass">{{ errorMessage }}</div>
+        <input [type]="isPasswordVisible? 'text' : 'password'" (focus)="removeError($event)" id="password" placeholder="Inserisci Password" (keydown.enter)="next()">
+        <input [type]="isPasswordVisible? 'text' : 'password'" (focus)="removeError($event)" id="confirm-password" placeholder="Conferma Password" (keydown.enter)="registerForm()">
+        <img class="eye-off" [src]="isPasswordVisible ? '../../../assets/icons/eye-on.svg' : '../../../assets/icons/eye-off.svg'" alt="togglePasswordVisibility" (click)="togglePasswordVisibility()">
+        <button (click)="registerForm()">Registrati</button>
+      </div>
+    </div>
+    
+    <div *ngIf="isLoading" class="loading show-it"></div>
+    
+    <div class="create">
+      <a routerLink="/">Hai già un account? Accedi</a>
+    </div>
+  </div>
+
+</div>
+

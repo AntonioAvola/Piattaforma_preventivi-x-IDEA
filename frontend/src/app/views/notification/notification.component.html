@@ -1,0 +1,14 @@
+<div *ngIf="visible" [ngClass]="['notification', type]" class="fade-in-out">
+  <div class="notification-content">
+    <span *ngIf="type === 'success'" class="icon">✔</span>
+    <span *ngIf="type === 'info'" class="icon">ℹ</span>
+    <span *ngIf="type === 'warning'" class="icon">⚠</span>
+
+    <div>
+      <strong>{{ type | uppercase }}</strong>
+      <p>{{ message }}</p>
+    </div>
+
+    <span class="close" (click)="close()">&times;</span>
+  </div>
+</div>

@@ -1,0 +1,261 @@
+<div class="header" @fade>
+  <button class="back-button" (click)="goBack()">
+    <img src="../../../assets/icons/backArrow.svg" alt="Indietro" class="back">
+  </button>
+  <h1 class="title">RIEPILOGO PREVENTIVO</h1>
+  <div class="homeButtonContainer">
+    <button class="home-button" routerLink="/home">Home <img src="../../../assets/icons/home.svg" class="homeLogo"></button>
+  </div>
+</div>
+<hr>
+
+    <div class="preventivo-container">
+      
+      <div class="specifiche-card">
+        <h2 class="title">Riepilogo Preventivo</h2>
+        <hr class="divider">
+      
+        
+        <div class="summary-section">
+          <p class="label">Cliente:</p>
+          <p class="value">{{ preventivo?.nome_preventivo }}</p>
+        </div>
+        <div class="summary-section" #statusClass>
+          <p class="label">Stato del preventivo:</p>
+    <div class="status-container">
+      <p class="dot" [ngClass]="{
+        'dot-approvato': preventivo?.status === 'approvato',
+        'dot-rifiutato': preventivo?.status === 'rifiutato',
+        'dot-valutazione': preventivo?.status === 'valutazione'
+      }">
+        {{ preventivo?.status }}
+      </p>
+      <i class="fa fa-caret-down" (click)="toggleDropdown()" aria-hidden="true"></i>
+    </div>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Dropdown menu -->
+    <div *ngIf="isDropdownVisible" class="dropdown-menu" [ngClass]="{'open': isDropdownVisible}">
+      <ul>
+        <li (click)="updateStatus('valutazione')">Valutazione</li>
+        <li (click)="updateStatus('approvato')">Approvato</li>
+        <li (click)="updateStatus('rifiutato')">Rifiutato</li>
+      </ul>
+    </div>
+        </div>
+        
+      
+        
+        <div class="summary-group">
+          <h3 class="group-title">Totali</h3>
+          <div class="summary-section">
+            <p class="label">Totale HH:</p>
+            <p class="value">{{ Tot_HH }}</p>
+          </div>
+          <div class="summary-section">
+            <p class="label">Totale HH €:</p>
+            <p class="value price">{{ Tot_HH_price | currency : 'EUR' }}</p>
+          </div>
+          <div class="summary-section">
+            <p class="label">Totale Materiali:</p>
+            <p class="value">{{ Tot_Mat }}</p>
+          </div>
+          <div class="summary-section">
+            <p class="label">Totale Materiali €:</p>
+            <p class="value price">{{ Tot_Mat_price | currency : "EUR" }}</p>
+          </div>
+        </div>
+      
+        
+        <div class="summary-group">
+          <h3 class="group-title">Consuntivi</h3>
+          <div class="summary-section">
+            <p class="label">Totale consuntivo ore:</p>
+            <p class="value">{{ Tot_Consuntivo_HH }}</p>
+          </div>
+          <div class="summary-section">
+            <p class="label">Totale consuntivo materiali:</p>
+            <p class="value price">{{ Tot_Consuntivo_Mat_price | currency : "EUR" }}</p>
+          </div>
+        </div>
+      
+        
+        <div class="summary-group">
+          <h3 class="group-title">Margini</h3>
+          <div class="summary-section">
+            <p class="label">Margine ore:</p>
+            <p class="value price">{{ Margine_HH | currency : "EUR" }}</p>
+          </div>
+          <div class="summary-section">
+            <p class="label">Margine materiali:</p>
+            <p class="value price">{{ Margine_Mat | currency : "EUR" }}</p>
+          </div>
+        </div>
+      
+        
+        <div class="summary-group">
+          <h3 class="group-title">Ricarichi</h3>
+          <div class="summary-section">
+            <label for="ricaricoMateriali" class="label">Ricarico Materiali (%)</label>
+            <div style="display: flex; align-items: center;">
+              <input
+                type="number"
+                id="ricaricoMateriali"
+                [(ngModel)]="ricaricoMateriali"
+                (input)="calcolaCostiTotali()"
+              />
+              <span class="percent-sign">%</span>
+            </div>
+          </div>
+          
+          <div class="summary-section">
+            <label for="ricaricoOre" class="label">Ricarico Ore (%)</label>
+            <div style="display: flex; align-items: center;">
+              <input
+                type="number"
+                id="ricaricoOre"
+                [(ngModel)]="ricaricoOre"
+                (input)="calcolaCostiTotali()"
+              />
+              <span class="percent-sign">%</span>
+            </div>
+          </div>
+          
+          <div class="summary-section">
+            <p class="label">Totale Ore Prezzo (con Ricarico):</p>
+            <p class="value price">{{ Tot_HH_price_with_ricarico | currency : "EUR" }}</p>
+          </div>
+          <div class="summary-section">
+            <p class="label">Totale Materiali Prezzo (con Ricarico):</p>
+            <p class="value price">{{ Tot_Mat_price_with_ricarico | currency : "EUR" }}</p>
+          </div>
+
+          <div class="summary-section">
+            <p class="label">Prezzo totale con ricarico:</p>
+            <p class="value price">{{ Tot_prezzo_con_ricarico | currency : "EUR" }}</p>
+          </div>
+
+          <div class="summary-section">
+            <p class="label">Totale ricarico:</p>
+            <p class="value price">{{ Tot_ricarico_preventivo | currency : "%" }}</p>
+          </div>
+
+          <div class="total-highlight">
+            <p class="label">Totale:</p>
+            <p class="total-value">{{ preventivo?.total | currency: 'EUR' }}</p>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- Tabelle Prodotti e Servizi -->
+      <div class="contenuto-preventivo">
+        <!-- Prodotti -->
+        <h3>Materiali</h3>
+        <div class="table-container">
+          <table *ngIf="prodotti.length > 0" class="styled-table">
+            <thead>
+              <tr>
+                <th>Azioni</th>
+                <th>Codice</th>
+                <th>Descrizione</th>
+                <th>Prezzo</th>
+                <th>Consuntivo Materiale</th>
+                <th>Quantità</th>
+                <th>Totale Riga</th>
+                <th>Scostamento materiale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let prodotto of prodotti">
+                <td><button class="action-btn trash" (click)="eliminaProdotto(prodotto)"><img src="../../../assets/icons/trash.svg" alt="" class="logo"></button></td>
+                <td>{{ prodotto.codice_prodotto }}</td>
+                <td>{{ prodotto.descrizione_prodotto }}</td>
+                <td>{{ prodotto.prezzo | currency:'EUR' }}</td>
+                <td>
+                  <div class="text-with-icon">
+                    <span *ngIf="!prodotto.isEditingConsuntivo">
+                      {{ prodotto.Consuntivo_Mat || 'Non presente' }}
+                    </span>
+                    <button *ngIf="!prodotto.isEditingConsuntivo" class="edit-icon-btn" (click)="apriModale(prodotto)">
+                      <img src="../../../assets/icons/edit.svg" alt="Modifica" />
+                    </button>
+                  </div>
+                </td>
+                <td>
+                  <div class="quantity-controls">
+                    <button class="quantity-btn" (click)="modificaQuantita(prodotto, -1)">-</button>
+                    <span>{{ prodotto.quantita }}</span>
+                    <button class="quantity-btn" (click)="modificaQuantita(prodotto, 1)">+</button>
+                  </div>
+                </td>
+                <td>{{ (prodotto.prezzo * prodotto.quantita) | currency:'EUR' }}</td>
+                <td>{{ prodotto.Consuntivo_Mat - (prodotto.prezzo * prodotto.quantita)| currency:'EUR' }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p *ngIf="prodotti.length === 0" class="empty-message">Non ci sono prodotti in questo preventivo.</p>
+        </div>
+
+        <!-- Servizi -->
+        <h3>Servizi</h3>
+        <div class="table-container">
+          <table *ngIf="servizi.length > 0" class="styled-table">
+            <thead>
+              <tr>
+                <th>Azioni</th>
+                <th>Nome</th>
+                <th>Costo Unitario</th>
+                <th>HH Uomo</th>
+                <th>Consuntivo Ore</th>
+                <th>Prezzo Totale</th>
+                <th>Scostamento ore</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let servizio of servizi">
+                <td><button class="action-btn trash" (click)="eliminaServizio(servizio)"><img src="../../../assets/icons/trash.svg" alt="" class="logo"></button></td>
+                <td>{{ servizio.nome_servizio }}</td>
+                <td>{{ servizio.costoUnitario | currency:'EUR' }}</td>
+                <td>{{ servizio.HH_Uomo }}</td>
+                <td>
+                  <div class="text-with-icon">
+                    <span *ngIf="!servizio.isEditingConsuntivo">
+                      {{ servizio.Consuntivo_ore || 'Non presente' }}
+                    </span>
+                    <button *ngIf="!servizio.isEditingConsuntivo" class="edit-icon-btn" (click)="apriModaleServizio(servizio)">
+                      <img src="../../../assets/icons/edit.svg" alt="Modifica" />
+                    </button>
+                  </div>
+                </td>
+                <td>{{ servizio.prezzo * servizio.HH_Uomo | currency:'EUR' }}</td>
+                <td class="scostamentoOre">{{ (servizio.Consuntivo_ore * servizio.prezzo) - servizio.Tot_quantita | currency: 'EUR'}}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p *ngIf="servizi.length === 0" class="empty-message">Non ci sono servizi in questo preventivo.</p>
+        </div>
+      </div>
+    </div>
+  
+    <div class="overlay" *ngIf="modaleVisibile" @fade></div>
+      <div class="modal-content" *ngIf="modaleVisibile">
+        <h2 class="modificaConsuntivoTitle">Modifica Consuntivo Materiale</h2>
+        <label for="consuntivo" class="nuovoVal">Nuovo valore:</label>
+        <input id="consuntivo" [(ngModel)]="prodottoModificato.Consuntivo_Mat" type="number" class="input-consuntivo" />
+        <div class="modal-buttons">
+          <button (click)="modificaConsuntivoMateriale()">Salva</button>
+          <button (click)="chiudiModale()">Annulla</button>
+        </div>
+      </div>
+
+      <div class="overlay" *ngIf="modalVisibileService" @fade></div>
+      <div class="modal-content" *ngIf="modalVisibileService">
+        <h2 class="modificaConsuntivoTitle">Modifica Consuntivo Ore</h2>
+        <label for="consuntivo" class="nuovoVal">Nuovo valore:</label>
+        <input id="consuntivo" [(ngModel)]="servizioModificato.Consuntivo_ore" type="number" class="input-consuntivo" />
+        <div class="modal-buttons">
+          <button (click)="modificaConsuntivoServizio()">Salva</button>
+          <button (click)="chiudiModaleServizio()">Annulla</button>
+        </div>
+      </div>
+  
